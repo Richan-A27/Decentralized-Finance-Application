@@ -1,0 +1,42 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env*
+
+# Database and backups
+*.db
+*.db.backup*
+*.sqlite3
+
+# Logs
+*.log
+
+# Node
+node_modules/
+node-v*/
+node.tar.gz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated artifacts
+backend/model_artifacts/
+blockchain/artifacts/
+
+# OS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Build
+build/
+dist/
+
+# Python test cache
+.pytest_cache/
