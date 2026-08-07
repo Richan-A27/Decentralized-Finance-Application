@@ -18,19 +18,19 @@ class User(Base):
 class Transaction(Base):
     __tablename__ = "transactions"
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"))
+    user_id = Column(Integer, ForeignKey("users.id"), index=True)
     date = Column(Date, index=True)
     description = Column(String, index=True)
     merchant = Column(String, index=True, nullable=True)
     amount = Column(Float)
     current_balance = Column(Float, nullable=True)
-    type = Column(String) # income, expense
+    type = Column(String, index=True) # income, expense
     category = Column(String, index=True)
     source = Column(String, default="manual", index=True)
     fingerprint = Column(String, index=True, nullable=True)
     is_anomaly = Column(Boolean, default=False)
     is_reviewed = Column(Boolean, default=False)
-    is_synced = Column(Boolean, default=False)
+    is_synced = Column(Boolean, default=False, index=True)
     reviewed_at = Column(DateTime, nullable=True)
     blockchain_tx_hash = Column(String, nullable=True)
     blockchain_synced_at = Column(DateTime, nullable=True)

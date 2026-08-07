@@ -56,6 +56,16 @@ def initialize_database():
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS idx_transactions_source ON transactions(source)"
         )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(date)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_category ON transactions(category)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_user_id ON transactions(user_id)"
+        )
+        cursor.execute("PRAGMA journal_mode=WAL;")
         conn.commit()
 
 

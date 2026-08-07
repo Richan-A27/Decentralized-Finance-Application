@@ -16,7 +16,7 @@ def train():
     if trained:
         print("Models trained successfully.")
     else:
-        print("Model training skipped because there is not enough labeled data yet.")
+        print("Model training skipped (not enough labeled data or new model did not improve accuracy).")
 
 if __name__ == "__main__":
     train()

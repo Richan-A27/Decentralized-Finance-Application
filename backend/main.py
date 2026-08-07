@@ -131,7 +131,7 @@ def _build_cash_points(transactions: list[models.Transaction]):
 def _build_dashboard_payload(db: Session, user_id: int = 1):
     base_query = db.query(models.Transaction).filter(models.Transaction.user_id == user_id)
     bank_query = base_query.filter(models.Transaction.source == "bank_upload")
-    active_query = bank_query if bank_query.count() > 0 else base_query
+    active_query = bank_query if bank_query.first() is not None else base_query
     month_query = _apply_period_filter(active_query, "month")
 
     month_transactions = month_query.order_by(models.Transaction.date.asc(), models.Transaction.id.asc()).all()
@@ -224,12 +224,12 @@ def create_transaction(tx: schemas.TransactionCreate, user_id: int = 1, db: Sess
     user = get_or_create_user(db, user_id=user_id)
     cat = tx.category
     if normalize_category(cat) == "Other" or not cat:
-        cat = ml_pipeline.predict_category(tx.description, tx.merchant or "")
+        cat = ml_pipeline.predict_category(tx.description, tx.merchant or "", tx.amount, tx.date)
     cat = normalize_category(cat)
     
     is_anomaly = False
     if tx.type == "expense":
-        is_anomaly = ml_pipeline.is_anomaly(tx.amount)
+        is_anomaly = ml_pipeline.is_anomaly(tx.amount, cat)
 
     db_tx = models.Transaction(
         user_id=user.id,

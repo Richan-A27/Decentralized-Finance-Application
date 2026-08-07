@@ -240,10 +240,10 @@ def import_transactions(
 
         category = row.get("category")
         if not category:
-            category = ml_pipeline.predict_category(description, row.get("merchant") or "")
+            category = ml_pipeline.predict_category(description, row.get("merchant") or "", float(amount), row.get("txn_timestamp") or row.get("date"))
         category = normalize_category(category)
 
-        is_anomaly = tx_type == "expense" and ml_pipeline.is_anomaly(float(amount))
+        is_anomaly = tx_type == "expense" and ml_pipeline.is_anomaly(float(amount), category)
 
         db_tx = models.Transaction(
             user_id=user.id,
@@ -298,7 +298,7 @@ def backfill_transaction_categories(
         if current_category and normalize_category(current_category).lower() != "other":
             continue
 
-        predicted = ml_pipeline.predict_category(tx.description or "", tx.merchant or "")
+        predicted = ml_pipeline.predict_category(tx.description or "", tx.merchant or "", tx.amount, tx.date)
         if predicted and predicted != tx.category and normalize_category(predicted).lower() != "other":
             tx.category = predicted
             updated_count += 1
